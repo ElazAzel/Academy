@@ -476,3 +476,295 @@
 - Event schema и data contracts.
 - Security baseline и observability checklist.
 - Release plan: alpha → beta → GA.
+
+---
+
+## UX/UI Blueprint 2026 (полный слой дизайна платформы)
+
+### 1) Product UX principles (каноны 2026)
+1. **Outcome-first UX:** каждый экран ведет к конкретному результату обучения.
+2. **Cognitive load control:** один основной CTA на экран, progressive disclosure.
+3. **AI-transparent UX:** любые AI-решения помечены, объяснимы и оспариваемы.
+4. **Accessibility by default:** дизайн сразу под WCAG 2.2 AA (с fallback на 2.1 AA).
+5. **Mobile-first then desktop-enhanced:** критические сценарии доступны с телефона.
+6. **Latency-aware UX:** skeletons, optimistic updates, offline-safe drafts.
+7. **Trust-centric flows:** явные состояния оплаты, оценивания, сертификации.
+
+### 2) Information Architecture (IA)
+
+#### Public zone
+- Главная
+- Каталог программ
+- Страницы программ/курсов
+- Корпоративные решения (B2B)
+- Цены
+- Блог/ресурсы
+- FAQ/контакты
+
+#### Auth zone (Learner)
+- Dashboard
+- Мои программы
+- Курс-плеер
+- Практика/лабы
+- Задания и проверки
+- Календарь
+- Сообщество (чат/форум)
+- Сертификаты и портфолио
+- Профиль/настройки/биллинг
+
+#### Auth zone (Instructor/Curator)
+- Instructor Studio (курсы, версии, задания)
+- Grading Center
+- Cohort Manager
+- Communication Hub
+- Analytics
+
+#### Admin/Enterprise zone
+- Admin Console
+- Users & Roles
+- Org/Seats/Contracts
+- Payments/Invoices
+- Moderation & Complaints
+- Integrations & API
+- Security/Audit
+
+### 3) Sitemap / навигация
+- Primary nav (desktop): `Каталог | Мои курсы | Практика | Сообщество | Для бизнеса`
+- Utility nav: `Уведомления | Календарь | Поддержка | Профиль`
+- Secondary nav (в курсе): `Обзор | Уроки | Задания | Обсуждения | Ресурсы | Прогресс`
+- Mobile bottom nav (5 табов): `Главная | Курсы | Практика | Чат | Профиль`
+
+### 4) Экранная матрица (screen inventory)
+
+#### Learner (MVP)
+1. Onboarding + skill diagnostic
+2. Catalog + filters
+3. Course details
+4. Checkout / payment status
+5. Dashboard
+6. Lesson player (video/text/audio)
+7. Quiz screen
+8. Assignment submission
+9. Feedback / grade details
+10. Course chat
+11. Calendar
+12. Certificates
+13. Profile settings
+14. Support ticket
+
+#### Instructor/Curator
+1. Course builder
+2. Lesson/activity editor
+3. Question bank
+4. Assignment queue
+5. Rubric grading sheet
+6. Cohort health dashboard
+7. Announcement composer
+8. Chat moderation panel
+
+#### Admin/B2B
+1. User management
+2. Role matrix + grants
+3. Org/department seat allocator
+4. Billing console
+5. Audit log viewer
+6. Security alerts
+7. Integrations setup
+8. HR learning report
+
+### 5) Core user flows (UX flow canon)
+
+#### A. Learner quick-start (<= 7 минут до первого value)
+`Signup → Diagnostic → Recommended Path → Enroll/Buy → First lesson → First practice`
+- KPI: activation D1/D7
+- Friction budget: максимум 1 обязательная форма до старта урока.
+
+#### B. Assignment lifecycle
+`Open task → Prepare → Submit draft → AI pre-check (optional) → Final submit → Review → Rework/Approve`
+- Всегда показывать rubric до отправки.
+- Отдельный статус: “На проверке”, ETA по SLA.
+
+#### C. B2B manager flow
+`Create org → Add users → Assign track → Track progress → Export report`
+- Wizard на 4 шага.
+- Default templates по ролям (Sales/HR/Ops/Leadership).
+
+#### D. Instructor publish flow
+`Create course skeleton → Add modules → Add assessments → QA preview → Publish cohort`
+- Gate: до публикации все outcomes и rubric должны быть заполнены.
+
+### 6) Design system 2026
+
+### 6.1 Tokens (пример)
+- **Color roles:** `bg/base`, `bg/elevated`, `text/primary`, `text/secondary`, `brand/primary`, `state/success|warning|error|info`
+- **Spacing scale:** 4, 8, 12, 16, 24, 32, 48, 64
+- **Radius:** 8 (inputs), 12 (cards), 16 (modals)
+- **Elevation:** e1/e2/e3 + focus ring token
+- **Typography:**
+  - Heading: 32/40, 24/32, 20/28
+  - Body: 16/24, 14/20
+  - Caption: 12/16
+- **Motion:** 120–220ms standard, 280ms complex transitions
+
+### 6.2 Components (обязательный набор)
+- Navigation: topbar, sidebar, tabs, breadcrumbs
+- Inputs: text, select, combobox, date, tag input, file upload, code input
+- Actions: primary/secondary/ghost buttons, segmented control
+- Data: tables, cards, list rows, progress bars, stat widgets
+- Learning: lesson progress rail, rubric matrix, attempt timer, streak widget
+- Feedback: toast, inline validation, error summary, empty states
+- Collaboration: chat bubble, thread, mention picker, moderation badge
+- AI UI: prompt box, source citations, confidence chip, “human review” badge
+
+### 6.3 States (для каждого компонента)
+- Default / Hover / Focus / Active / Disabled / Loading / Error / Success
+- Keyboard-first navigation и visible focus ring обязательны.
+
+### 7) UX writing & microcopy
+- Ясные action labels: «Начать практику», «Отправить на проверку», «Запросить пересмотр».
+- Ошибки: причина + решение + next step.
+- AI disclaimer pattern:
+  - “AI может ошибаться. Проверьте источники перед применением.”
+  - “Финальная оценка подтверждается преподавателем.”
+- Тон: поддерживающий, конкретный, без «обвиняющего» языка.
+
+### 8) Формы и валидация
+- Inline validation + summary сверху формы.
+- Autosave для длинных ответов каждые 10–15 секунд.
+- File upload:
+  - drag&drop + retry
+  - индикатор прогресса
+  - проверка формата/размера до отправки
+- Checkout form:
+  - masked inputs
+  - мгновенная проверка ошибок
+  - понятные статусы платежа (processing/success/fail).
+
+### 9) Accessibility стандарт
+- Контраст текста минимум 4.5:1.
+- Full keyboard support (tab order, skip links, logical landmarks).
+- ARIA labels для интерактивных элементов.
+- Субтитры и transcript для видео/аудио.
+- Не использовать цвет как единственный носитель смысла.
+- Проверка: axe + ручной screen reader smoke-test на ключевых флоу.
+
+### 10) Responsive + adaptive
+- Breakpoints: 360, 768, 1024, 1280, 1440.
+- Mobile приоритет:
+  - Lesson player: sticky progress + mini TOC
+  - Quiz: один вопрос на экран, крупные tap targets
+  - Chat: быстрые шаблоны ответов
+- Desktop enhancements:
+  - split-view (контент + заметки/чат)
+  - массовые операции в админке
+
+### 11) Performance UX
+- Skeleton placeholders для каталога, уроков, таблиц.
+- Optimistic UI для чата/реакций.
+- Progressive media loading + adaptive bitrate.
+- Error recovery patterns:
+  - “Повторить”
+  - “Сохранить черновик локально”
+  - “Продолжить с места остановки”.
+
+### 12) Anti-cheat UX patterns
+- Randomized quiz order с явным таймером и предупреждением.
+- Locked navigation для high-stakes тестов (опционально для enterprise).
+- Попытки/санкции объясняются до начала теста.
+- Appeal flow после флага anti-cheat.
+
+### 13) Trust & Safety UX
+- Центр жалоб/апелляций с трекингом статуса.
+- Видимые бейджи модерации и причины скрытия контента.
+- Security center:
+  - активные сессии
+  - история входов
+  - устройства
+  - быстрый logout all.
+
+### 14) Analytics-ready UX instrumentation map
+Для каждого ключевого экрана фиксировать:
+- `viewed`
+- `cta_clicked`
+- `form_submitted`
+- `error_shown`
+- `completed`
+
+Пример:
+- `lesson_viewed`
+- `practice_started`
+- `assignment_submitted`
+- `grade_viewed`
+- `certificate_downloaded`
+
+### 15) Figma/DesignOps handoff стандарт
+
+### 15.1 Структура Figma
+- `00_Foundations` (tokens, typography, grid)
+- `01_Components` (variants + states)
+- `02_Patterns` (flows)
+- `03_Screens_MVP`
+- `04_Screens_v1`
+- `05_Prototypes`
+- `06_Handoff` (spec + redlines)
+
+### 15.2 Governance
+- Design RFC для всех крупных изменений.
+- Versioning компонентов (semver).
+- Weekly design QA с FE lead.
+
+### 15.3 Acceptance criteria для UI задач
+- Соответствие design tokens.
+- Доступность пройдена (авто + ручной smoke-test).
+- Pixel/spacing tolerance <= 2px на ключевых экранах.
+- Все состояния компонента реализованы.
+- Event instrumentation подключен.
+
+### 16) UX backlog (MVP first)
+
+#### MVP UX/UI
+- IA + sitemap + nav model
+- 14 learner screens
+- 8 instructor/curator screens
+- 8 admin/B2B screens
+- Component library v1
+- Light/Dark themes
+- Accessibility baseline
+
+#### v1 UX/UI
+- Adaptive learning flow screens
+- Peer-review UX
+- Enterprise onboarding wizard
+- Advanced dashboards
+
+#### v2 UX/UI
+- Skill graph visualizations
+- AI simulation experiences
+- Marketplace UX
+
+### 17) UX roadmap на 90 дней (в связке с продуктом)
+
+#### Дни 1–30
+- UX research + JTBD maps
+- IA, key flows, low-fi wireframes
+- Design system foundations
+- MVP clickable prototype
+
+#### Дни 31–60
+- Hi-fi screens для MVP
+- Usability tests (5 B2C + 3 B2B)
+- Accessibility pass 1
+- FE handoff wave 1
+
+#### Дни 61–90
+- UI polish + motion + empty states
+- Dashboard UX + B2B wizard
+- Accessibility pass 2 + QA
+- FE handoff wave 2, beta ready
+
+### 18) Definition of Done for UX/UI (2026)
+- Пользователь проходит целевой флоу без помощи <= 3 минуты на критичный сценарий.
+- SUS >= 78 для learner core flow.
+- Ошибки формы < 5% на checkout и assignment submission.
+- A11y violations critical = 0 на ключевых экранах.
+- Design debt backlog и owner назначены.
